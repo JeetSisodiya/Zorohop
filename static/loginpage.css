@@ -1,0 +1,127 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-size: cover;
+}
+
+.container {
+    display: inline-block;
+    width: 100%;
+    max-width: 500px;
+    padding: 20px;
+    background: linear-gradient(to bottom,
+            /* Direction of the gradient */
+            #006400,
+            /* Dark green */
+            #00a000,
+            /* Medium green */
+            #00d000,
+            /* Light green */
+            #00f000
+            /* Very light green */
+        );
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.user-type-selection {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.user-type-selection label {
+    margin: 0 10px;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-control {
+    width: 450px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.pwdMask {
+    position: relative;
+}
+
+.pwdMask .pwd-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.checkbox {
+    font-size: 14px;
+}
+
+.forgot-password a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-block:hover {
+    background-color: #0056b3;
+}
+
+.signup-link {
+    text-align: center;
+    font-size: 14px;
+}
+
+.signup-link a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+.spacing {
+    margin-bottom: 15px;
+}
+
+/* CSS for spacing between input fields */
+#merchant-fields .form-group {
+    margin-bottom: 20px;
+    /* Adjust the space between fields */
+}
+
+/* Optional: Adjust margin for the last field if needed */
+#merchant-fields .form-group:last-of-type {
+    margin-bottom: 0;
+    /* Remove bottom margin from the last field */
+}

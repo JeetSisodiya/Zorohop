@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover Fashion</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #e6f1ff, #c8e0f4, #effaf9);
+            background-size: 400% 400%;
+            animation: gradientBackground 15s ease infinite;
+            color: #333;
+        }
+
+        @keyframes gradientBackground {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #56CCF2;
+            color: #fff;
+            padding: 25px;
+            text-align: center;
+            font-size: 2.5em;
+            letter-spacing: 2px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            background-color: #2D9CDB;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            padding: 15px 30px;
+            display: inline-block;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            border-radius: 50px;
+        }
+
+        nav ul li a:hover {
+            background-color: #56CCF2;
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transform: translateY(-3px);
+        }
+
+        main {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        main h2 {
+            margin-bottom: 50px;
+            color: #333;
+            font-size: 2.7em;
+            letter-spacing: 1px;
+        }
+
+        section {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        .product {
+            display: flex;
+            background-color: #fff;
+            padding: 25px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .product img {
+            max-width: 180px;
+            border-radius: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .product:hover img {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            margin-left: 20px;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .product-info h3 {
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            color: #34495e;
+        }
+
+        .product-info p {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #7f8c8d;
+        }
+
+        .product-info .price {
+            font-size: 1.5em;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .product-info .rating {
+            font-size: 1.2em;
+            color: #f1c40f;
+        }
+
+        .product-info .tags {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #95a5a6;
+        }
+
+        .product:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Button styles */
+        .button {
+            padding: 12px 28px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 30px;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart {
+            background-color: #27ae60;
+        }
+
+        .buy-now {
+            background-color: #e74c3c;
+        }
+
+        .button:hover {
+            opacity: 0.9;
+            transform: translateY(-4px);
+        }
+
+        .button:active {
+            transform: scale(0.95);
+        }
+
+        footer {
+            background-color: #2D9CDB;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            font-size: 1em;
+            letter-spacing: 1px;
+            box-shadow: 0 -6px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Discover Fashion</h1>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="/templates/zoroshop.html">Home</a></li>
+            <li><a href="./zoro.html">About zoro</a></li>
+            <li><a href="/subpages/aboutus.html">About Us</a></li>
+            <li><a href="/subpages/contactus.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <h2>Explore the Latest Fashion Trends</h2>
+
+        <!-- Product Grid -->
+        <div class="container">
+            <section>
+                <div class="product">
+                    <img src="/boximages/clothescatagories/dd.jfif" alt="Designer Dress">
+                    <div class="product-info">
+                        <h3>Designer Dress</h3>
+                        <p>Elegant designer dress, perfect for special occasions.</p>
+                        <p class="price">$199.99</p>
+                        <!-- Add to Cart and Buy Now buttons -->
+                        <button class="button add-to-cart">Add to Cart</button>
+                        <button class="button buy-now">Buy Now</button>
+                        <p class="rating">⭐⭐⭐⭐⭐</p>
+                        <p class="tags">#designer #fashion #style</p>
+                    </div>
+                </div>
+
+                <div class="product">
+                    <img src="/boximages/clothescatagories/lj.jfif" alt="Leather Jacket">
+                    <div class="product-info">
+                        <h3>Leather Jacket</h3>
+                        <p>A sleek leather jacket to elevate your look.</p>
+                        <p class="price">$249.99</p>
+                        <!-- Add to Cart and Buy Now buttons -->
+                        <button class="button add-to-cart">Add to Cart</button>
+                        <button class="button buy-now">Buy Now</button>
+                        <p class="rating">⭐⭐⭐⭐⭐</p>
+                        <p class="tags">#leatherjacket #fashion #trend</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Discover Fashion. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

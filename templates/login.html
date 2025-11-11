@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #bfdbfe 100%);
+            background-size: 400% 400%;
+            animation: gradientBackground 12s ease infinite;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBackground {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            color: #3b82f6;
+            padding: 25px;
+            text-align: center;
+            font-size: 2.5em;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            font-weight: 700;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 25px;
+            display: inline-block;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            border-radius: 30px;
+        }
+
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transform: translateY(-3px);
+        }
+
+        main {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            font-size: 2.7em;
+            margin-bottom: 20px;
+        }
+
+        .login-form {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+            max-width: 600px;
+            margin: auto;
+            animation: formEntry 1.5s ease-out;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes formEntry {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            outline: none;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .signup-link {
+            margin-top: 15px;
+            font-size: 1em;
+        }
+
+        .signup-link a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .signup-link a:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+            font-size: 1em;
+            letter-spacing: 1px;
+            box-shadow: 0 -6px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        .loading-spinner {
+            display: none;
+            margin: 10px auto;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Smooth transitions when switching between Customer and Merchant */
+        .hidden {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            display: none;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: scale(1);
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Zoro Shop Login</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="/templates/zoroshop.html">Home</a></li>
+            <li><a href="/subpages/aboutus.html">About Us</a></li>
+            <li><a href="/subpages/contactus.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="login-form">
+            <h2>Login</h2>
+            <div>
+                <input type="radio" id="customer" name="user-type" value="customer" checked
+                    onchange="showRelevantFields()">
+                <label for="customer">Customer</label>
+
+                <input type="radio" id="merchant" name="user-type" value="merchant" onchange="showRelevantFields()">
+                <label for="merchant">Merchant</label>
+            </div>
+
+
+            <form action="/login/" method="post">
+                <div class="form-group">
+                    <label for="Fname">First Name</label>
+                    <input type="text" id="Fname" name="firstname" class="form-control"
+                        placeholder="Enter your first name">
+                </div>
+
+                <div class="form-group">
+                    <label for="Mname">Middle Name</label>
+                    <input type="text" id="Mname" name="middlename" class="form-control"
+                        placeholder="Enter your middle name">
+                </div>
+
+                <div class="form-group">
+                    <label for="Lname">Last Name</label>
+                    <input type="text" id="Lname" name="lastname" class="form-control"
+                        placeholder="Enter your last name">
+                </div>
+
+                <div id="customer-fields" class="form-group visible">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control"
+                        placeholder="Enter your password">
+                </div>
+
+
+                <div id="merchant-fields" class="form-group hidden">
+                    <label for="Bname">Business Name</label>
+                    <input type="text" id="Bname" name="businessname" class="form-control"
+                        placeholder="Enter your business name">
+
+                    <label for="Bemail">Business Email</label>
+                    <input type="email" id="Bemail" name="businessemail" class="form-control"
+                        placeholder="Enter your business email">
+                </div>
+
+                <button class="btn btn-primary" type="submit">Login</button>
+                <div class="loading-spinner"></div>
+            </form>
+            <p class="signup-link">Don't have an account? <a href="/templates/signup.html">Sign Up</a></p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Zoro Shop - All Rights Reserved</p>
+    </footer>
+
+    <script>
+        function showRelevantFields() {
+            const customerFields = document.getElementById('customer-fields');
+            const merchantFields = document.getElementById('merchant-fields');
+
+            if (document.getElementById('customer').checked) {
+                customerFields.classList.remove('hidden');
+                customerFields.classList.add('visible');
+                merchantFields.classList.remove('visible');
+                merchantFields.classList.add('hidden');
+            } else {
+                merchantFields.classList.remove('hidden');
+                merchantFields.classList.add('visible');
+                customerFields.classList.remove('visible');
+                customerFields.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zoroshop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-logo">
+            <a href="./zoroshop.html">
+                <img src="../boximages/homepageimg/zoroshoplogo.png" alt="Zoroshop Logo">
+            </a>
+        </div>
+        <div class="nav-addressborder">
+            <p class="add-first">Ship to</p>
+            <div class="add-icon">
+                <a href="#" class="nav-second2">
+                    <i class="fa-solid fa-location-dot"></i> Ahmedabad
+                </a>
+            </div>
+        </div>
+        <div class="nav-search">
+            <select class="search-select">
+                <option>ALL</option>
+                <option value="fashion & clothing">Fashion & Clothing</option>
+                <option value="electronics">Electronics</option>
+                <option value="personal care">Personal Care</option>
+                <option value="sports & outdoors">Sports & Outdoors</option>
+                <option value="toys">Toys</option>
+            </select>
+            <input type="text" placeholder="Search Zoroshop" class="search-input">
+            <button class="search-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+        <a href="./login.html" class="nav-signin-button">
+            <!--img src="//boximages/homepageimg/signinlogo.png" alt="Sign In"-->
+            <p class="nav-second">login and signup</p>
+        </a>
+        <div class="nav-return">
+            <p class="nav-second2">Returns</p>
+            <a href="#" class="nav-second2">& Orders</a>
+        </div>
+        <div class="nav-cart">
+            <a href="./cart.html">
+                <i class="fa-solid fa-cart-shopping"></i> Cart <span class="cart-count"></span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="panel">
+            <button class="panel-all"> ALL</button>
+            <div class="panel-ops">
+                <a href="#">Today's Deals</a>
+                <a href="#">Customer Service</a>
+                <a href="#">Registry</a>
+                <a href="#">Gift Cards</a>
+                <a href="#">Sell</a>
+            </div>
+            <a href="#" class="panel-deals">Shop Deals In Electronics</a>
+        </div>
+
+        <section class="hero-section">
+            <div class="hero-msg">
+                <p>You are on zoroshop.com. You can also shop on zoroshop India for millions of products with fast local
+                    delivery. Click here to go to <a href="./zoroshop.html">zoroshop.in</a></p>
+                <button id="voice-command">🎤 Voice Command</button>
+
+            </div>
+        </section>
+        <section class="shop-section">
+  <div class="box">
+    <div class="box-content">
+      <h2>Clothes</h2>
+      <div class="box-img" style="background-image: url('/boximages/homepageimg/box1_image.jpg');"></div>
+      <button class="see-more" onclick="window.location.href='/subpages/clothescatagoris.html'">See More</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-content">
+      <h2>Health</h2>
+      <div class="box-img" style="background-image: url('/boximages/homepageimg/box2_image.jpg');"></div>
+      <button class="see-more" onclick="window.location.href='/subpages/healthcatagoris.html'">See More</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-content">
+      <h2>Furniture</h2>
+      <div class="box-img" style="background-image: url('/boximages/homepageimg/box3_image.jpg');"></div>
+      <button class="see-more" onclick="window.location.href='/subpages/furniturcatagoris.html'">See More</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-content">
+      <h2>Devices</h2>
+      <div class="box-img" style="background-image: url('/boximages/homepageimg/box4_image.jpg');"></div>
+      <button class="see-more" onclick="window.location.href='/subpages/devicecatagoris.html'">See More</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-content">
+      <h2>Beauty</h2>
+      <div class="box-img" style="background-image: url('/boximages/homepageimg/box5_image.jpg');"></div>
+      <button class="see-more" onclick="window.location.href='/subpages/bautycatagoris.html'">See More</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-content">
+      <h2>Pet Care</h2>
+      <div class="box-img" style="background-image: url('/boximages/homepageimg/box6_image.jpg');"></div>
+      <button class="see-more" onclick="window.location.href='/subpages/petcarecatagoris.html'">See More</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-content">
+      <h2>Toys</h2>
+      <div class="box-img" style="background-image: url('/boximages/homepageimg/box7_image.jpg');"></div>
+      <button class="see-more" onclick="window.location.href='/subpages/toycatagoris.html'">See More</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="box-content">
+      <h2>Discover Fashion Trends</h2>
+      <div class="box-img" style="background-image: url('/boximages/homepageimg/box8_image.jpg');"></div>
+      <button class="see-more" onclick="window.location.href='/subpages/dfashioncatagoris.html'">See More</button>
+    </div>
+  </div>
+</section>
+
+    </main>
+
+    <footer>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="foot-panel1">&#8593;</button>
+        <div class="foot-panel2">
+            <ul>
+                <li><a href="/subpages/aboutus.html">Get to Know Us</a></li>
+                <li><a href="#">Careers</a></li>
+                <li><a href="/subpages/aboutus.html">About Us</a></li>
+                <li><a href="#">Investor Relations</a></li>
+                <li><a href="#">Zoro Devices</a></li>
+                <li><a href="#">Vegapunk Science</a></li>
+            </ul>
+            <ul>
+                <p>Earn with Us</p>
+                <li><a href="#">Sell Products on Zoroshop</a></li>
+                <li><a href="#">Sell on Business</a></li>
+                <li><a href="#">Sell Apps on Zoroshop</a></li>
+                <li><a href="#">Become an Affiliate</a></li>
+                <li><a href="#">Advertise Your Product</a></li>
+                <li><a href="#">Self-Publish with Us</a></li>
+                <li><a href="#">Host a World Government Hub</a></li>
+                <li><a href="#">See More Make Money with Us</a></li>
+            </ul>
+            <ul>
+                <p>Zoroshop</p>
+                <li><a href="#">Sabondy Business Cars</a></li>
+                <li><a href="#">Shop with Points</a></li>
+                <li><a href="#">Reload Your Balance</a></li>
+                <li><a href="#">Berry Currency</a></li>
+            </ul>
+            <ul>
+                <p>Let Us Help You</p>
+                <li><a href="#">US and COVID-19</a></li>
+                <li><a href="#">Your Account</a></li>
+                <li><a href="#">Your Orders</a></li>
+                <li><a href="#">Shopping Rates & Policies</a></li>
+                <li><a href="#">Returns & Replacements</a></li>
+                <li><a href="#">Manage Your Content and Devices</a></li>
+                <li><a href="#">Zoro Assistant</a></li>
+                <li><a href="#">Help</a></li>
+            </ul>
+        </div>
+
+        <div class="foot-panel3">
+            <div class="reference">
+                <a href="/subpages/reference.html" class="ref-text" target="_blank">Reference Page details</a>
+            </div>
+        </div>
+        <div class="foot-panel4">
+            <div class="pages">
+                <a href="#">Condition of Use</a>
+                <a href="#">Privacy Notice</a>
+                <a href="#">Your Privacy Choices</a>
+                <a href="#">© Zoroshop.com</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // Check if the browser supports the Web Speech API
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+
+            const voiceBtn = document.querySelector("#voice-command");
+            
+            if (voiceBtn) {
+                voiceBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    try {
+                        recognition.start();
+                        voiceBtn.textContent = '🎤 Listening...';
+                        voiceBtn.style.opacity = '0.7';
+                        console.log("Voice recognition started...");
+                    } catch (error) {
+                        console.error("Error starting recognition:", error);
+                        voiceBtn.textContent = '🎤 Voice Command';
+                        voiceBtn.style.opacity = '1';
+                    }
+                });
+            } else {
+                console.warn("No element with id 'voice-command' found in DOM.");
+            }
+
+            recognition.onresult = function (event) {
+                const speechResult = event.results[0][0].transcript.toLowerCase();
+                console.log('Voice input:', speechResult);
+                
+                // Reset button
+                voiceBtn.textContent = '🎤 Voice Command';
+                voiceBtn.style.opacity = '1';
+
+                // Find and click the corresponding "See More" button
+                let clicked = false;
+                
+                if (speechResult.includes('clothes') || speechResult.includes('cloth')) {
+                    const btn = document.querySelector('button[onclick*="clothescatagoris"]');
+                    if (btn) {
+                        btn.click();
+                        clicked = true;
+                    } else {
+                        alert("Clothes section not found!");
+                    }
+                } else if (speechResult.includes('health')) {
+                    const btn = document.querySelector('button[onclick*="healthcatagoris"]');
+                    if (btn) {
+                        btn.click();
+                        clicked = true;
+                    } else {
+                        alert("Health section not found!");
+                    }
+                } else if (speechResult.includes('furniture')) {
+                    const btn = document.querySelector('button[onclick*="furniturcatagoris"]');
+                    if (btn) {
+                        btn.click();
+                        clicked = true;
+                    } else {
+                        alert("Furniture section not found!");
+                    }
+                } else if (speechResult.includes('device')) {
+                    const btn = document.querySelector('button[onclick*="devicecatagoris"]');
+                    if (btn) {
+                        btn.click();
+                        clicked = true;
+                    } else {
+                        alert("Devices section not found!");
+                    }
+                } else if (speechResult.includes('beauty')) {
+                    const btn = document.querySelector('button[onclick*="bautycatagoris"]');
+                    if (btn) {
+                        btn.click();
+                        clicked = true;
+                    } else {
+                        alert("Beauty section not found!");
+                    }
+                } else if (speechResult.includes('pet') || speechResult.includes('pet care')) {
+                    const btn = document.querySelector('button[onclick*="petcarecatagoris"]');
+                    if (btn) {
+                        btn.click();
+                        clicked = true;
+                    } else {
+                        alert("Pet Care section not found!");
+                    }
+                } else if (speechResult.includes('toy')) {
+                    const btn = document.querySelector('button[onclick*="toycatagoris"]');
+                    if (btn) {
+                        btn.click();
+                        clicked = true;
+                    } else {
+                        alert("Toys section not found!");
+                    }
+                } else if (speechResult.includes('fashion') || speechResult.includes('discover')) {
+                    const btn = document.querySelector('button[onclick*="dfashioncatagoris"]');
+                    if (btn) {
+                        btn.click();
+                        clicked = true;
+                    } else {
+                        alert("Fashion section not found!");
+                    }
+                }
+                
+                if (!clicked) {
+                    alert('Command not recognized. Try saying: "Clothes", "Health", "Furniture", "Devices", "Beauty", "Pet Care", "Toys", or "Fashion"');
+                }
+            };
+
+            recognition.onerror = function (event) {
+                console.error('Speech recognition error:', event.error);
+                voiceBtn.textContent = '🎤 Voice Command';
+                voiceBtn.style.opacity = '1';
+                
+                if (event.error === 'no-speech') {
+                    alert("No speech detected. Please try again.");
+                } else if (event.error === 'not-allowed') {
+                    alert("Microphone access denied. Please allow microphone access and try again.");
+                } else {
+                    alert("An error occurred with voice recognition: " + event.error);
+                }
+            };
+
+            recognition.onend = function() {
+                voiceBtn.textContent = '🎤 Voice Command';
+                voiceBtn.style.opacity = '1';
+            };
+        } else {
+            const voiceBtn = document.querySelector("#voice-command");
+            if (voiceBtn) {
+                voiceBtn.style.opacity = '0.5';
+                voiceBtn.style.cursor = 'not-allowed';
+                voiceBtn.title = "Voice commands are not supported in this browser. Please use Chrome or Edge.";
+            }
+            console.warn("Speech recognition not supported in this browser.");
+        }
+    </script>
+    <script src="../static/cart.js"></script>
+</body>
+
+</html>

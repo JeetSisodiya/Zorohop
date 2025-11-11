@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Products</title>
+    <link rel="stylesheet" href="../static/subpages.css">
+    <style>
+        /* Custom styles for horizontal product layout */
+        .product {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .product img {
+            max-width: 250px;
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .product-info {
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .product-info .rating {
+            font-size: 1.3em;
+            color: #f59e0b;
+            margin: 10px 0;
+        }
+
+        .button {
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .product {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .product-info {
+                text-align: center;
+            }
+
+            .product img {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Health Products</h1>
+    </header>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="/templates/zoroshop.html">Home</a></li>
+            <li><a href="./zoro.html">About zoro</a></li>
+            <li><a href="/subpages/aboutus.html">About Us</a></li>
+            <li><a href="/subpages/contactus.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <h2>Explore Our Health Products</h2>
+
+        <!-- Product Grid -->
+        <div class="container">
+            <section>
+                <div class="product">
+                    <img src="/boximages/healthimg/WhatsApp Image 2024-09-11 at 10.11.04.jpeg" alt="Vitamins">
+                    <div class="product-info">
+                        <h3>Multivitamins</h3>
+                        <p>Daily multivitamin supplements to boost your immunity.</p>
+                        <p class="price">$12.99</p>
+                        <button class="button add-to-cart">Add to Cart</button>
+                        <button class="button buy-now">Buy Now</button>
+                        <p class="rating">⭐⭐⭐⭐⭐</p>
+                        <p class="tags">#vitamins #health #supplements</p>
+                    </div>
+                </div>
+
+                <div class="product">
+                    <img src="/boximages/healthimg/WhatsApp Image 2024-09-11 at 10.11.04 (1).jpeg" alt="Protein Powder">
+                    <div class="product-info">
+                        <h3>Protein Powder</h3>
+                        <p>High-quality protein powder for muscle growth.</p>
+                        <p class="price">$29.99</p>
+                        <button class="button add-to-cart">Add to Cart</button>
+                        <button class="button buy-now">Buy Now</button>
+                        <p class="rating">⭐⭐⭐⭐⭐</p>
+                        <p class="tags">#protein #fitness #health</p>
+                    </div>
+                </div>
+
+                <!-- Additional products can be added here -->
+                <div class="product">
+                    <img src="/boximages/healthimg/WhatsApp Image 2024-09-11 at 10.11.04 (2).jpeg" alt="Fish Oil">
+                    <div class="product-info">
+                        <h3>Fish Oil</h3>
+                        <p>Supports heart and joint health.</p>
+                        <p class="price">$21.99</p>
+                        <button class="button add-to-cart">Add to Cart</button>
+                        <button class="button buy-now">Buy Now</button>
+                        <p class="rating">⭐⭐⭐⭐</p>
+                        <p class="tags">#fishoil #health #wellness</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Health Products. All rights reserved.</p>
+    </footer>
+
+    <script src="../static/cart.js"></script>
+    <script src="../static/product-cart.js"></script>
+</body>
+
+</html>

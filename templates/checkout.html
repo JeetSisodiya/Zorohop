@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Zoroshop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .checkout-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .checkout-section {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15);
+        }
+
+        .section-title {
+            color: #3b82f6;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid rgba(59, 130, 246, 0.2);
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .payment-method {
+            margin: 20px 0;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: #3b82f6;
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .payment-option input[type="radio"] {
+            width: auto;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .payment-option label {
+            margin: 0;
+            cursor: pointer;
+            flex: 1;
+            font-weight: 600;
+            color: #3b82f6;
+        }
+
+        .payment-option i {
+            font-size: 1.5em;
+            color: #3b82f6;
+            margin-right: 10px;
+        }
+
+        .order-summary {
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        .summary-total {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #3b82f6;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .place-order-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+        }
+
+        .place-order-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-logo">
+            <a href="./zoroshop.html">
+                <img src="../boximages/homepageimg/zoroshoplogo.png" alt="Zoroshop Logo">
+            </a>
+        </div>
+        <div class="nav-cart">
+            <a href="./cart.html">
+                <i class="fa-solid fa-cart-shopping"></i> Cart <span class="cart-count"></span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <div class="checkout-container">
+            <div class="checkout-section">
+                <h2 class="section-title"><i class="fa-solid fa-user"></i> Delivery Information</h2>
+                <form id="checkout-form">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email">
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Address *</label>
+                        <textarea name="address" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>City *</label>
+                        <input type="text" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pincode *</label>
+                        <input type="text" name="pincode" required>
+                    </div>
+
+                    <h2 class="section-title" style="margin-top: 30px;"><i class="fa-solid fa-credit-card"></i> Payment Method</h2>
+                    <div class="payment-method">
+                        <div class="payment-option">
+                            <input type="radio" name="payment" value="cod" id="cod" checked>
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                            <label for="cod">Cash on Delivery (COD)</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" value="card" id="card">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <label for="card">Credit/Debit Card</label>
+                        </div>
+                        <div class="payment-option">
+                            <input type="radio" name="payment" value="upi" id="upi">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                            <label for="upi">UPI Payment</label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <div class="checkout-section order-summary">
+                <h2 class="section-title"><i class="fa-solid fa-receipt"></i> Order Summary</h2>
+                <div id="order-items"></div>
+                <div class="summary-item summary-total">
+                    <span>Total:</span>
+                    <span id="order-total">$0.00</span>
+                </div>
+                <button class="place-order-btn" onclick="placeOrder()">
+                    <i class="fa-solid fa-check"></i> Place Order
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../static/cart.js"></script>
+    <script>
+        function loadOrderSummary() {
+            const cart = new ShoppingCart();
+            const items = cart.cart;
+            const orderItemsDiv = document.getElementById('order-items');
+            let total = 0;
+
+            if (items.length === 0) {
+                orderItemsDiv.innerHTML = '<p>Your cart is empty. <a href="./zoroshop.html">Continue Shopping</a></p>';
+                document.querySelector('.place-order-btn').disabled = true;
+                return;
+            }
+
+            let itemsHTML = '';
+            items.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                itemsHTML += `
+                    <div class="summary-item">
+                        <span>${item.name} x${item.quantity}</span>
+                        <span>$${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+
+            itemsHTML += `
+                <div class="summary-item">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+            `;
+
+            orderItemsDiv.innerHTML = itemsHTML;
+            document.getElementById('order-total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function placeOrder() {
+            const form = document.getElementById('checkout-form');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const formData = new FormData(form);
+            const orderData = {
+                customer: Object.fromEntries(formData),
+                items: new ShoppingCart().cart,
+                total: parseFloat(document.getElementById('order-total').textContent.replace('$', '')),
+                date: new Date().toISOString(),
+                orderId: 'ORD' + Date.now()
+            };
+
+            // Save order to localStorage
+            const orders = JSON.parse(localStorage.getItem('zoroshop_orders') || '[]');
+            orders.push(orderData);
+            localStorage.setItem('zoroshop_orders', JSON.stringify(orders));
+
+            // Clear cart
+            const cart = new ShoppingCart();
+            cart.clearCart();
+
+            // Show success message and redirect
+            alert(`Order placed successfully!\nOrder ID: ${orderData.orderId}\nTotal: $${orderData.total.toFixed(2)}\n\nYou will receive a confirmation call shortly.`);
+            window.location.href = './zoroshop.html';
+        }
+
+        // Load order summary on page load
+        loadOrderSummary();
+    </script>
+</body>
+</html>
+

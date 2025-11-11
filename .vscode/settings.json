@@ -1,0 +1,10 @@
+{
+    "liveServer.settings.port": 5502,
+    "liveServer.settings.fullReload": true,
+    "liveServer.settings.NoBrowser": true,
+    "liveServer.settings.useLocalIp": true,
+    "liveServer.settings.useWebExt": true,
+    "liveServer.settings.CustomBrowser": "microsoft-edge",
+    "liveServer.settings.donotShowInfoMsg": true,
+    "liveServer.settings.donotVerifyTags": true
+}
