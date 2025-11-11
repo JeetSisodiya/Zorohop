@@ -168,7 +168,7 @@
 <body>
     <header class="navbar">
         <div class="nav-logo">
-            <a href="./zoroshop.html">
+            <a href="../index.html">
                 <img src="../boximages/homepageimg/zoroshoplogo.png" alt="Zoroshop Logo">
             </a>
         </div>
@@ -253,7 +253,7 @@
             let total = 0;
 
             if (items.length === 0) {
-                orderItemsDiv.innerHTML = '<p>Your cart is empty. <a href="./zoroshop.html">Continue Shopping</a></p>';
+                orderItemsDiv.innerHTML = '<p>Your cart is empty. <a href="../index.html">Continue Shopping</a></p>';
                 document.querySelector('.place-order-btn').disabled = true;
                 return;
             }
@@ -308,7 +308,7 @@
 
             // Show success message and redirect
             alert(`Order placed successfully!\nOrder ID: ${orderData.orderId}\nTotal: $${orderData.total.toFixed(2)}\n\nYou will receive a confirmation call shortly.`);
-            window.location.href = './zoroshop.html';
+            window.location.href = '../index.html';
         }
 
         // Load order summary on page load
